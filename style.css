@@ -1,0 +1,173 @@
+/* ===== 귀여운 한글 폰트 불러오기 (Google Fonts) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');
+
+/* ===== 전체 배경: 연분홍 + 땡땡이 무늬 ===== */
+html {
+  min-height: 100%;
+  padding: 0 16px;
+  background-color: #ffe4ef;
+  background-image: radial-gradient(#ffc6dc 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+/* ===== 가운데 하얀 카드 ===== */
+body {
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 32px 28px;
+  background: #ffffff;
+  border: 3px solid #ffc1d9;
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #ffb3d1;
+  font-family: 'Gowun Dodum', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  color: #6b4a58;
+}
+
+/* ===== 제목 ===== */
+#title {
+  margin: 0 0 6px;
+  text-align: center;
+  font-family: 'Jua', sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: #ff5c9a;
+}
+
+#title::before { content: '♡ '; }
+#title::after  { content: ' ♡'; }
+
+/* ===== 안내 문구 ===== */
+#message {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 15px;
+  color: #c97a9a;
+}
+
+/* ===== 입력창 ===== */
+#todoInput {
+  box-sizing: border-box;
+  width: calc(100% - 84px);
+  padding: 11px 18px;
+  border: 2px solid #ffc1d9;
+  border-radius: 999px;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: #6b4a58;
+  background: #fff8fb;
+}
+
+#todoInput::placeholder { color: #e3a9c0; }
+
+#todoInput:focus {
+  border-color: #ff7eb3;
+  background: #ffffff;
+}
+
+/* ===== [추가] 버튼 ===== */
+body > button {
+  width: 76px;
+  padding: 11px 0;
+  border: none;
+  border-radius: 999px;
+  background: #ff7eb3;
+  box-shadow: 0 4px 0 #e85b95;
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+body > button:hover { background: #ff6aa6; }
+
+body > button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #e85b95;
+}
+
+/* ===== ⑥⑦ 개수 표시 ===== */
+#todoCount {
+  width: fit-content;
+  margin: 20px auto 16px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #fff0f6;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: #e0558f;
+}
+
+/* ===== 할 일 목록 ===== */
+#todoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 할 일 한 줄 (④ 삭제 버튼은 오른쪽 끝) */
+#todoList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 2px solid #ffd6e6;
+  border-radius: 18px;
+  background: #fff7fa;
+  transition: background 0.2s;
+}
+
+/* 앞에 하트: 미완료는 연한 하트 */
+#todoList li::before {
+  content: '♥';
+  font-size: 18px;
+  color: #ffd0e2;
+}
+
+/* ① 클릭할 수 있는 텍스트 */
+.todo-text {
+  flex: 1;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ② 완료된 할 일: 진한 하트 + 분홍 취소선 */
+#todoList li.done {
+  background: #ffeef5;
+  border-color: #ffc1d9;
+}
+
+#todoList li.done::before {
+  color: #ff5c9a;
+}
+
+#todoList li.done .todo-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ff7eb3;
+  color: #c9a3b3;
+}
+
+/* ④ 삭제 버튼 */
+.delete-btn {
+  padding: 5px 12px;
+  border: 2px solid #ffc1d9;
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: 'Jua', sans-serif;
+  font-size: 13px;
+  color: #ff5c9a;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #ffe0ec;
+  border-color: #ff7eb3;
+}
+
+/* ===== 휴대폰처럼 좁은 화면 ===== */
+@media (max-width: 480px) {
+  body { margin: 24px auto; padding: 28px 20px; }
+  #title { font-size: 26px; }
+}
